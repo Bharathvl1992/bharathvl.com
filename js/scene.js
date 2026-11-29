@@ -2,8 +2,9 @@ import * as THREE from "three";
 
 // A quiet globe: coastlines, the three cities of the career so far, and
 // parcels moving along the routes between them: supply chain in one picture.
-// `state` is tweened from main.js by scroll: { x, y, scale, lon, dim }
-const CITIES = [
+// `state` is steered from main.js by scroll: { x, y, scale, lon, lat, dim, focus, note }
+// focus = index of the highlighted city (-1 for none), note = its caption
+const DEFAULT_CITIES = [
   { name: "Bengaluru", note: "Home · Manhattan Associates", lat: 12.97, lon: 77.59 },
   { name: "San Francisco", note: "MS Business Analytics", lat: 37.77, lon: -122.42 },
   { name: "Newark, DE", note: "Bank of America fraud platforms", lat: 39.68, lon: -75.75 },
@@ -18,7 +19,8 @@ const toVec = (lat, lon, r = 1) => {
 // rotation.y that turns a given longitude toward the camera
 const faceLon = (deg) => -THREE.MathUtils.degToRad(deg + 90);
 
-export function createScene(canvas, state, { reducedMotion = false, labelsEl = null } = {}) {
+export function createScene(canvas, state, { reducedMotion = false, labelsEl = null, places = DEFAULT_CITIES } = {}) {
+  const CITIES = places;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const narrow = () => window.innerWidth < 900;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -109,7 +111,7 @@ export function createScene(canvas, state, { reducedMotion = false, labelsEl = n
       el.lastChild.textContent = c.note;
       labelsEl.appendChild(el);
     }
-    return { p, ring, el };
+    return { p, dot, ring, el, note: c.note, size: 1 };
   });
 
   // routes + parcels
@@ -172,7 +174,7 @@ export function createScene(canvas, state, { reducedMotion = false, labelsEl = n
     rig.position.set(small ? 0 : state.x * Math.min(1, camera.aspect / 1.75), state.y + (small ? 0.4 : 0), 0);
     rig.scale.setScalar(state.scale * (small ? 0.7 : 1));
     globe.rotation.y = faceLon(state.lon) + Math.sin(t * 0.12) * 0.1 + mouse.x * 0.12;
-    globe.rotation.x = 0.32 + mouse.y * 0.06;
+    globe.rotation.x = THREE.MathUtils.degToRad(state.lat ?? 18) + mouse.y * 0.06;
 
     if (coastMat.userData.target) coastMat.opacity += (coastMat.userData.target - coastMat.opacity) * 0.03;
     routes.forEach((r) => r.parcels.forEach((p) => p.m.position.copy(r.at((t * r.speed + r.phase + p.offset) % 1))));
@@ -180,16 +182,26 @@ export function createScene(canvas, state, { reducedMotion = false, labelsEl = n
     const dim = small ? Math.min(state.dim, 0.5) : state.dim;
     rig.updateMatrixWorld();
     rig.getWorldPosition(centre);
+    const focus = state.focus ?? -1;
     pins.forEach((pin, i) => {
+      const on = focus === i;
+      pin.size += ((on ? 1.9 : 1) - pin.size) * 0.08;
+      pin.dot.scale.setScalar(pin.size);
       const k = (t * 0.35 + i * 0.33) % 1;
-      pin.ring.scale.setScalar(1 + k * 2.2);
+      pin.ring.scale.setScalar((1 + k * 2.2) * pin.size);
       pin.ring.material.opacity = (1 - k) * 0.7;
       if (!pin.el) return;
+      const note = on && state.note ? state.note : pin.note;
+      if (pin.el.lastChild.textContent !== note) pin.el.lastChild.textContent = note;
       world.copy(pin.p).applyMatrix4(globe.matrixWorld);
       const facing = world.clone().sub(centre).normalize().dot(toCam.copy(camera.position).sub(world).normalize());
       world.project(camera);
-      pin.el.style.transform = `translate(${((world.x + 1) / 2) * window.innerWidth}px, ${((1 - world.y) / 2) * window.innerHeight}px)`;
-      pin.el.style.opacity = facing > 0.15 && dim > 0.6 ? 1 : 0;
+      const sx = ((world.x + 1) / 2) * window.innerWidth, sy = ((1 - world.y) / 2) * window.innerHeight;
+      // labels on the right side of the screen open to the left so they never run off the edge
+      const flip = sx > window.innerWidth * 0.6;
+      pin.el.classList.toggle("geo--left", flip);
+      pin.el.style.transform = `translate(${sx}px, ${sy}px)${flip ? " translateX(-100%)" : ""}`;
+      pin.el.style.opacity = facing > 0.15 && dim > 0.6 && (focus < 0 || on) ? 1 : 0;
     });
 
     canvas.style.opacity = dim.toFixed(3);

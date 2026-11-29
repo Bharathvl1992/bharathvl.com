@@ -80,19 +80,45 @@ $("#footLoc").textContent = C.location;
 $("#draft").hidden = !C.draft;
 
 // ── globe (page still works if WebGL or the CDN fails) ──
-// lon = the longitude the globe turns toward the viewer; it keeps turning west as you scroll
-const SCENES = {
-  hero:        { x: 2.7,  y: -0.1, scale: 2.0, lon: 74,   dim: 1 },    // India
-  about:       { x: -2.9, y: 0,    scale: 1.9, lon: 20,   dim: 0.9 },
-  career:      { x: 3.5,  y: 0,    scale: 1.7, lon: -98,  dim: 0.8 },  // United States
-  ventures:    { x: 0,    y: -2.6, scale: 3.4, lon: -200, dim: 0.35 },
-  recognition: { x: -2.9, y: 0,    scale: 1.9, lon: -260, dim: 0.9 },
-  lab:         { x: 3.0,  y: 0,    scale: 1.8, lon: -285, dim: 0.85 }, // back over India
-  contact:     { x: 0,    y: -2.9, scale: 3.2, lon: -283, dim: 0.5 },
-};
-const state = { ...SCENES.hero, lon: 150, dim: 0 };
+// Places on the globe. Career entries are matched to a place by their location text.
+const PLACES = [
+  { name: "Bengaluru", note: "Home · Manhattan Associates", lat: 12.97, lon: 77.59, match: /bengaluru|bangalore/i },
+  { name: "San Francisco", note: "MS Business Analytics", lat: 37.77, lon: -122.42, match: /san francisco/i },
+  { name: "Newark, DE", note: "Bank of America fraud platforms", lat: 39.68, lon: -75.75, match: /newark|delaware/i },
+];
+const placeIndex = (text) => PLACES.findIndex((p) => p.match.test(text));
+// turn to a place, highlight it and caption it
+const visit = (i, note) => (i < 0 ? {} : { lat: PLACES[i].lat, lon: PLACES[i].lon, focus: i, note });
+
+// The stops the globe moves through as you scroll. Each is reached when its element's
+// top crosses the middle of the screen. lon/lat = the point that turns to face you.
+const KEYS = ["x", "y", "scale", "lon", "lat", "dim"];
+const TILT = 18; // default latitude facing the viewer
+const stops = [
+  { el: "#hero", x: 2.7, y: -0.1, scale: 2.0, lon: 74, dim: 1 },
+  { el: "#about .panel", x: -2.9, y: 0, scale: 1.9, lon: 45, dim: 0.9 },
+  ...C.career.map((j, i) => ({
+    el: $$("#timeline .tl")[i], x: 3.5, y: 0, scale: 1.7, dim: 0.85,
+    ...visit(placeIndex(j.location), `${j.company} · ${j.period}`),
+  })),
+  { el: "#ventures .cards", x: 0, y: -2.6, scale: 3.4, lon: 40, dim: 0.35 },
+  { el: "#recognitionList", x: -2.9, y: 0, scale: 1.9, dim: 0.9, ...visit(placeIndex("Bengaluru"), "Manhattan Associates awards") },
+  { el: "#educationList", x: -2.9, y: 0, scale: 1.9, dim: 0.9, ...visit(placeIndex("San Francisco"), "Hult International Business School · 2017 - 2019") },
+  { el: "#lab .panel", x: 3.0, y: 0, scale: 1.8, lon: 75, dim: 0.85 },
+  { el: "#contact", x: 0, y: -2.9, scale: 3.2, lon: 77, dim: 0.5 },
+];
+// fill gaps, and take the shortest way round between neighbouring longitudes
+stops.reduce((prev, s) => {
+  s.lat ??= TILT;
+  s.lon ??= prev.lon;
+  s.lon += 360 * Math.round((prev.lon - s.lon) / 360);
+  return s;
+}, stops[0]);
+const pick = (s) => Object.fromEntries(KEYS.map((k) => [k, s[k]]));
+
+const state = { ...pick(stops[0]), lon: 150, dim: 0, focus: -1, note: "" };
 import("./scene.js")
-  .then((m) => m.createScene($("#stage"), state, { reducedMotion: reduced, labelsEl: $("#geos") }))
+  .then((m) => m.createScene($("#stage"), state, { reducedMotion: reduced, labelsEl: $("#geos"), places: PLACES }))
   .catch((e) => { console.warn("3D scene unavailable:", e); $("#stage").remove(); });
 
 // ── preloader → intro ───────────────────────────────────
@@ -109,7 +135,7 @@ function intro() {
   ScrollTrigger.refresh();
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.to("#preloader", { autoAlpha: 0, duration: 0.8, ease: "power2.out", onComplete: () => $("#preloader").remove() })
-    .to(state, { ...SCENES.hero, duration: 2.8, ease: "power3.out" }, 0.2)
+    .to(state, { ...pick(stops[0]), duration: 2.8, ease: "power3.out", onComplete: () => (steering = true) }, 0.2)
     .to(".hero__name .char", { y: 0, duration: 1.2, stagger: 0.03 }, 0.4)
     .from("#heroRole, .hero__tag, .hero__cta > *, .stat, .scrollhint", { y: 24, autoAlpha: 0, duration: 1, stagger: 0.06 }, 0.8)
     .from(".nav", { autoAlpha: 0, duration: 1 }, 0.8)
@@ -120,13 +146,41 @@ function intro() {
 }
 
 // ── scroll choreography ─────────────────────────────────
-let prev = SCENES.hero;
-$$("[data-scene]").slice(1).forEach((sec) => {
-  const next = SCENES[sec.dataset.scene];
-  gsap.fromTo(state, { ...prev }, { ...next, ease: "power1.inOut", immediateRender: false,
-    scrollTrigger: { trigger: sec, start: "top 90%", end: "top 20%", scrub: 1.5 } });
-  prev = next;
+// Scroll position picks a target between two stops; the globe eases toward it every frame.
+let marks = [];
+function measure() {
+  let last = -1;
+  marks = stops.map((s, i) => {
+    const el = typeof s.el === "string" ? $(s.el) : s.el;
+    const y = i && el ? el.getBoundingClientRect().top + scrollY - innerHeight * 0.55 : 0;
+    return (last = Math.max(y, last + 1));
+  });
+}
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const target = pick(stops[0]);
+function aim() {
+  const s = scrollY;
+  let i = 0;
+  while (i < marks.length - 1 && s >= marks[i + 1]) i++;
+  const a = stops[i], b = stops[Math.min(i + 1, stops.length - 1)];
+  const t = a === b ? 0 : clamp01((s - marks[i]) / (marks[i + 1] - marks[i]));
+  const e = clamp01((t - 0.3) / 0.7); // hold at a stop for a moment, then move on
+  const k = e * e * (3 - 2 * e);
+  KEYS.forEach((key) => (target[key] = a[key] + (b[key] - a[key]) * k));
+  const near = k < 0.5 ? a : b;
+  state.focus = near.focus ?? -1;
+  state.note = near.note ?? "";
+}
+let steering = false;
+gsap.ticker.add((_, dt) => {
+  if (!steering) return;
+  const k = reduced ? 1 : 1 - Math.pow(0.92, dt / 16.7);
+  KEYS.forEach((key) => (state[key] += (target[key] - state[key]) * k));
 });
+measure();
+aim();
+addEventListener("scroll", aim, { passive: true });
+ScrollTrigger.addEventListener("refresh", () => { measure(); aim(); });
 
 gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
 gsap.to("#rail", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#timeline", start: "top 70%", end: "bottom 60%", scrub: 0.6 } });

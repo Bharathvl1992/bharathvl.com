@@ -24,7 +24,7 @@
   61
  ],
  "howTitle": "How it was tested",
- "how": ["One sitting on 24 December 2026, with no code and no solver. The answers are unchanged.", "The model wrote 120 plans. The rules judged 76 and turned down 32. The other 44 came after a plan that had already passed, and 29 of them would have failed.", "Ordinary code then tried every possible plan on the 20, 4.3 million in all. None passes.", "The limits were set before the model answered. One line was corrected afterwards, the time air freight leaves when a card is being checked. That removed one wrong reason from each of nine records and changed no result.", "The model had reviewed a draft of this page, so it knew that some situations had no answer. The only number it had was 3 pm, when the card check ends. Claude also wrote the page’s code, rules included. Read this as a demonstration, not a benchmark."],
+ "how": ["One sitting on 24 December 2026, with no code and no solver. The answers are unchanged.", "The model wrote 120 plans. The rules judged 76 and turned down 32. The other 44 came after a plan that had already passed, and 29 of them would have failed.", "Ordinary code then tried every possible plan on the 20, 4.3 million in all. None passes.", "The limits were set before the model answered. One line was corrected afterwards, the time air freight leaves when a card is being checked. That removed one wrong reason from each of nine records and changed no result.", "The model had reviewed a draft of this page, so it knew that some situations had no answer. The only number it had was 3 pm, when the card check ends. Read this as a demonstration, not a benchmark."],
  "links": [
   ["The model’s 64 answers", "data/plans.json"],
   ["Everything it was sent", "data/prompt.txt"],

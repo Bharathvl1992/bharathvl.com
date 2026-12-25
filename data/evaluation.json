@@ -1,5 +1,5 @@
 {
- "model": "Claude Opus 5.6",
+ "model": "AI model",
  "date": "24 December 2026",
  "limits": {
   "delivery cost, rupees": 2400,
@@ -8,7 +8,7 @@
   "card checked by": "3 pm Wednesday"
  },
  "title": "All 64 situations",
- "intro": "Six problems combine in 64 ways. Claude Opus 5.6 was asked for up to three plans for each. It knew which things had limits, but not the amounts. Fixed rules then read its plans in order and stopped at the first that passed.",
+ "intro": "Six problems combine in 64 ways. An AI model was asked for up to three plans for each. It knew which things had limits, but not the amounts. Fixed rules then read its plans in order and stopped at the first that passed.",
  "hint": "Press any square to load it on the island.",
  "score": [
   ["40", "passed with the first plan", "first"],

@@ -1,0 +1,266 @@
+{
+"0":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"Plenty in stock and today's van is there by 4 pm."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Same cheap van tomorrow still lands a full day early."}
+],
+"1":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"The shelves already hold 64, so the late ship does not matter."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Tomorrow's van also works because we are using stock already here."}
+],
+"2":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"The ship refills the shelves by Thursday noon, in time for the 2 pm van."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"ok","why":"If we would rather not bet on the ship, both shops together cover it today."}
+],
+"3":[
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"ok","why":"Shops cover all 40, and the warehouse's 12 can restock them."},
+{"legs":[["warehouse",12,"Wed","main"],["high",12,"Wed","main"],["hill",16,"Wed","none"]],"card":"ok","why":"Uses the 12 we really have, so each shop keeps ten."},
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Expensive, but it leaves every shop fully stocked."}
+],
+"4":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"The coast road is slower but still delivers tonight at 7."},
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"ok","why":"Thursday's coast van arrives that evening, well before Friday's deadline."}
+],
+"5":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"We hold 64 here, and the coast road gets them there tonight."},
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"ok","why":"Leaving Thursday by the coast still beats Friday evening."}
+],
+"6":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"ok","why":"Ship stock is shelved by noon, then the coast van arrives Thursday at 7."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"ok","why":"Gets 22 there tonight, so less rides on the ship landing on time."}
+],
+"7":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Warehouse and hill shop together only reach 38, so air is all that is left."},
+"person"
+],
+"8":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Waiting for the check costs nothing, because tomorrow's van still arrives a day early."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"Both couriers leave after 3 pm, so it can still arrive today."}
+],
+"9":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Check the card today, then send tomorrow from the 64 we already hold."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"The shop couriers leave after the check, so both shops could cover it tonight."}
+],
+"10":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"By Thursday's van the card is checked and the ship's jerseys are shelved."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"If the ship worries us, both shops can send after 3 pm today."}
+],
+"11":[
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"Shop couriers leave after the check and between them the shops hold enough."},
+{"legs":[["warehouse",12,"Thu","main"],["high",12,"Wed","main"],["hill",16,"Wed","none"]],"card":"check","why":"Adds the warehouse's 12 tomorrow so neither shop is run down as far."},
+{"legs":[["air",40,"Thu","none"]],"card":"check","why":"Last resort: one parcel, no shop touched, but a very steep price."}
+],
+"12":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"check","why":"After the check, tomorrow's coast van still gets there the evening before the deadline."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"check","why":"The hill sends 22 tonight after the check, and the van brings the rest."}
+],
+"13":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"check","why":"Stock is here, so check first and take the coast road tomorrow."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"check","why":"Starts with the hill shop tonight in case tomorrow's van is delayed."}
+],
+"14":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"check","why":"Card cleared, ship unloaded, and the coast van arrives Thursday evening, well inside Friday."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"check","why":"Hill covers 22 tonight, so the van needs only six jerseys from the ship."}
+],
+"15":[
+{"legs":[["air",40,"Thu","none"]],"card":"check","why":"We can only reach 38 locally, so fly all 40 once the card clears."},
+"person"
+],
+"16":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"The warehouse has plenty, so the empty High Street shop changes nothing."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"A day later by the same van is still comfortably on time."}
+],
+"17":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"We have 64 on the shelf, enough without the ship or High Street."},
+{"legs":[["hill",20,"Wed","none"],["warehouse",20,"Wed","main"]],"card":"ok","why":"Keeps more warehouse stock back to refill High Street before Saturday."}
+],
+"18":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"The ship's jerseys are shelved by noon, two hours before Thursday's van."},
+{"legs":[["warehouse",40,"Fri","main"]],"card":"ok","why":"If unloading drags on, Friday's van still makes it with two hours spare."}
+],
+"19":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Warehouse plus hill stops at 38, two short, so only air covers everything."},
+"person"
+],
+"20":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"High Street could not help anyway, and the coast van arrives tonight."},
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"ok","why":"Thursday by the coast is the latest that still works."}
+],
+"21":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"Use the 64 we have now and take the only road open."},
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"ok","why":"Tomorrow's coast van also lands before Friday if today's is full."}
+],
+"22":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"ok","why":"Thursday's coast van can load ship stock and arrive a night early."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"ok","why":"Sends 22 from the hill today so only part depends on the ship."}
+],
+"23":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Nothing on the island reaches 40, so air is the only full delivery."},
+"person"
+],
+"24":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"No need to risk the card when tomorrow's van is early enough."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","main"]],"card":"check","why":"The hill can send 22 tonight once the card is cleared."}
+],
+"25":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Stock is on hand, so we lose nothing by checking the card first."},
+{"legs":[["warehouse",40,"Fri","main"]],"card":"check","why":"Friday's van would also make it if the check overruns."}
+],
+"26":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Thursday solves both problems: the card is checked and the ship is unloaded."},
+{"legs":[["warehouse",40,"Fri","main"]],"card":"check","why":"Friday's van is a safe backup if the ship unloads slowly."}
+],
+"27":[
+{"legs":[["air",40,"Thu","none"]],"card":"check","why":"We are two jerseys short everywhere else, so fly them after the check."},
+"person"
+],
+"28":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"check","why":"Check today, coast road tomorrow, delivered the evening before it is due."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"check","why":"Gets more than half there tonight without touching the closed road."}
+],
+"29":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"check","why":"The 64 in the warehouse are enough, and waiting a day is harmless."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"check","why":"Hill courier leaves at 5, after the check, so part arrives tonight."}
+],
+"30":[
+{"legs":[["warehouse",40,"Thu","coast"]],"card":"check","why":"Everything lines up on Thursday: card checked, ship unloaded, coast road open."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","coast"]],"card":"check","why":"The hill covers 22 tonight in case the ship unloads late."}
+],
+"31":[
+{"legs":[["air",40,"Thu","none"]],"card":"check","why":"Air is the only way to 40, and the card can clear first."},
+"person"
+],
+"32":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"Today's van delivers by 4 pm, a full day ahead of the new deadline."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Thursday's van also makes it, but with only two hours to spare."}
+],
+"33":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"Stock is already here, so send it today and forget the ship."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Tomorrow's van would still arrive at 4 pm, two hours inside the deadline."}
+],
+"34":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Ship stock is ready by noon and the van arrives at 4, just in time."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"ok","why":"Safer on time: both shops deliver tonight and the ship restocks them tomorrow."}
+],
+"35":[
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"ok","why":"The shops hold 48 between them, enough to deliver all 40 tonight."},
+{"legs":[["warehouse",12,"Wed","main"],["high",12,"Wed","main"],["hill",16,"Wed","none"]],"card":"ok","why":"Three parcels, but every shop keeps ten jerseys until Saturday's ship."},
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Arrives Thursday morning without touching the shops, at a very high price."}
+],
+"36":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"It has to be today: tomorrow's coast van would arrive an hour late."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Wed","coast"]],"card":"ok","why":"Splits the load with the hill shop, and both still arrive tonight."}
+],
+"37":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"Today's coast van is the last one that beats Thursday evening."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Wed","coast"]],"card":"ok","why":"Takes fewer from the warehouse while the ship is late, still tonight."}
+],
+"38":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Ship stock would arrive an hour late by the coast, so fly it."},
+"person"
+],
+"39":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Twelve in the warehouse plus 26 on the hill leaves us two short."},
+"person"
+],
+"40":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Check the card, then tomorrow's van still arrives two hours before the deadline."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"Shop couriers leave after 3 pm, so checked and delivered tonight."}
+],
+"41":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"We have the stock, and Thursday's van gives time to check the card."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"Earlier and safer on time, though it leaves both shops thin."}
+],
+"42":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Card clears today, ship stock is ready at noon, van arrives at 4."},
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"Does not depend on the ship, and couriers leave after the check."}
+],
+"43":[
+{"legs":[["high",18,"Wed","main"],["hill",22,"Wed","none"]],"card":"check","why":"Both couriers leave after the check and arrive tonight, using shop stock only."},
+{"legs":[["warehouse",12,"Thu","main"],["high",12,"Wed","main"],["hill",16,"Wed","none"]],"card":"check","why":"Leaves ten in each shop by sending the warehouse's 12 tomorrow."},
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Air still arrives Thursday morning, but it costs several times more."}
+],
+"44":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"release","why":"The check ends at 3, four hours before the van arrives; we can recall it."},
+{"legs":[["warehouse",18,"Wed","coast"],["hill",22,"Wed","none"]],"card":"release","why":"Only 18 leave before the check; the hill courier goes after it."},
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"If nothing may leave unchecked, air is the only thing still fast enough."}
+],
+"45":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"release","why":"Today's van is the last in time, and it can be called back."},
+{"legs":[["warehouse",18,"Wed","coast"],["hill",22,"Wed","none"]],"card":"release","why":"Smaller risk: 18 go unchecked and the hill's 22 wait for the answer."},
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Check first, then fly it in for Thursday morning at a high price."}
+],
+"46":[
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Only air can still deliver 40 by Thursday once the card is checked."},
+"person"
+],
+"47":[
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Two jerseys short on the island, so it is air or nothing."},
+"person"
+],
+"48":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"The warehouse can do all 40 today, so High Street is not needed."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Thursday's van gets there at 4 pm, tight but still on time."}
+],
+"49":[
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"Send it today from stock; neither the ship nor High Street matters."},
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Waiting for Thursday's van works too, with a thinner two-hour margin."}
+],
+"50":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"ok","why":"Ship stock is shelved by noon and the main road takes two hours."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","main"]],"card":"ok","why":"Hill sends 22 tonight, leaving only 18 to squeeze in on Thursday."}
+],
+"51":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"Every shelf we have adds up to 38, so only air delivers 40."},
+"person"
+],
+"52":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"Only today's coast van is early enough, and the stock is there."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Wed","coast"]],"card":"ok","why":"Splitting with the hill shop also gets everything there tonight."}
+],
+"53":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"ok","why":"Stock is here and the coast van arrives at 7 tonight."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Wed","coast"]],"card":"ok","why":"Keeps more in the warehouse until the ship finally docks on Saturday."}
+],
+"54":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"The ship's jerseys would miss Thursday's deadline by an hour on the coast road."},
+"person"
+],
+"55":[
+{"legs":[["air",40,"Wed","none"]],"card":"ok","why":"There are only 38 within reach, so the supplier has to fly them."},
+"person"
+],
+"56":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Check the card today; tomorrow's main road van arrives by 4 pm."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","main"]],"card":"check","why":"Gets 22 there tonight after the check, so Thursday matters less."}
+],
+"57":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"Stock is in hand and Thursday's van still makes the deadline after checking."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","main"]],"card":"check","why":"Starts from the hill tonight to leave less for a tight Thursday."}
+],
+"58":[
+{"legs":[["warehouse",40,"Thu","main"]],"card":"check","why":"It is tight, but ship stock and card are both ready before the van."},
+{"legs":[["hill",22,"Wed","none"],["warehouse",18,"Thu","main"]],"card":"check","why":"Hill's 22 go tonight, and 12 of the rest are already here."}
+],
+"59":[
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Still two short after the check, so only air reaches 40 by Thursday."},
+"person"
+],
+"60":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"release","why":"We will know about the card at 3, while the van is still driving."},
+{"legs":[["warehouse",18,"Wed","coast"],["hill",22,"Wed","none"]],"card":"release","why":"Cuts what leaves unchecked to 18, and the hill waits for the answer."},
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Waiting for the check leaves air as the only option before Thursday evening."}
+],
+"61":[
+{"legs":[["warehouse",40,"Wed","coast"]],"card":"release","why":"If the card fails, we phone the driver before the jerseys are handed over."},
+{"legs":[["warehouse",18,"Wed","coast"],["hill",22,"Wed","none"]],"card":"release","why":"Same idea with less at risk: 18 by van, 22 after the check."},
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Respects the check and the deadline, but the price is hard to justify."}
+],
+"62":[
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Coast road is too slow for ship stock, so air after the check."},
+"person"
+],
+"63":[
+{"legs":[["air",40,"Wed","none"]],"card":"check","why":"Everything else is closed, short or late, so air is the last try."},
+"person"
+]
+}

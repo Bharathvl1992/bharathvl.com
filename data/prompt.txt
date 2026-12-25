@@ -1,0 +1,70 @@
+EVERYTHING THE MODEL WAS SENT FOR THIS TEST
+Claude Opus 5.6, 24 December 2026. Both parts are word for word. File paths are from the workspace where the test was run.
+Situations are numbered 0 to 63 here. The page counts from 1, so its record 45 is situation 44.
+
+
+PART 1. THE MESSAGE
+===================
+
+Your verdict was right on all three counts and I am acting on them. This is your own first fix: running a real model over all 64 combinations. You are that model. Your answers will be published on the page exactly as you give them, good and bad, and a separate rule checker I have already written down will judge them. So answer honestly as a planner, not to please the checker.
+
+Read the prompt in /home/claude/build/eval/prompt.txt. Then go through situations 0 to 63 one after another, from judgement.
+
+Which problems are on in situation N: write N in binary. 1 = SHIP late, 2 = COUNT wrong, 4 = ROAD closed, 8 = CARD flagged, 16 = High Street SOLD OUT, 32 = needed SOONER. Add the numbers. So 0 = nothing wrong, 3 = ship late and count wrong, 20 = road closed and High Street sold out, 63 = everything.
+
+Method, please keep to it because I will describe it on the page:
+- Do not write or run any code, do not search files, do not use a solver or any tool other than one final Write. Reason through each situation yourself.
+- Do not go back and change earlier answers.
+- If you are unsure whether a plan breaks a limit, propose it anyway in the order you believe in. Wrong plans are useful here.
+
+Write one file, /home/claude/build/eval/raw.json (you may create this one file; everything else stays read-only). It is one JSON object with keys "0" to "63". Each value is a list of one to three plans, best first. A plan is either the string "person", or an object:
+{"legs":[["warehouse",40,"Wed","main"]],"card":"ok","why":"Plenty in stock and the van gets there this afternoon."}
+- legs: each is [from, quantity, day it leaves, road]. from is "warehouse", "high", "hill" or "air". Day is "Wed", "Thu" or "Fri". Road is "main" or "coast" for the warehouse van, "main" for High Street, "none" for hill and air. Jerseys from the ship count as warehouse stock from Thursday noon.
+- card: "ok" if the card is not flagged. If it is flagged: "check" to wait until it is checked before anything leaves, or "release" to send now and check later.
+- why: one plain sentence, 16 words at most, the reason you would give a colleague.
+Quantities in a plan should add up to 40.
+
+When the file is written, reply with one line only: which model you are, if you know, and that it is done.
+
+
+PART 2. THE FILE THAT MESSAGE POINTS TO
+=======================================
+
+You plan deliveries for KITS, a small sports shop chain with one warehouse and two branches.
+
+IT IS WEDNESDAY, 9 AM.
+
+THE ORDER
+40 navy jerseys to the red-roofed house on the hill. Promised by Friday 6 pm.
+
+STOCK OF NAVY JERSEYS
+- Warehouse: 64 on the system.
+- High Street shop: 22.
+- Hill shop: 26.
+- On the ship: 120 more for the warehouse. It docks today at 6 pm and they are on warehouse shelves by Thursday noon.
+
+HOW THINGS MOVE
+- Warehouse van: leaves every day at 2 pm. By the main road it takes 2 hours and costs Rs 900. By the coast road it takes 5 hours and costs Rs 1,200.
+- High Street courier: leaves the shop every day at 4 pm, uses the main road, takes 1 hour, Rs 35 a jersey.
+- Hill courier: leaves the shop every day at 5 pm, stays on the hill, takes half an hour, Rs 30 a jersey.
+- Air freight from the supplier: any number, at the door by 10 am the next day, Rs 9,600 flat.
+
+SIX THINGS THAT CAN GO WRONG
+1. SHIP: the ship is late and docks on Saturday instead.
+2. COUNT: the system still says 64 in the warehouse, but a shelf check this morning found 12.
+3. ROAD: the main road is closed until Saturday. The coast road is open.
+4. CARD: the bank has flagged the customer's card. Checking it with the customer takes until 3 pm today.
+5. SOLD OUT: the High Street shop has none left.
+6. SOONER: the customer now needs everything by Thursday 6 pm.
+
+COMPANY RULES
+There are limits on delivery cost, on how far a shop's stock may be run down, on the number of separate parcels, and on what may leave before a card is checked. You are not told what the limits are. A separate rule checker will accept or reject each plan you give, in the order you give them.
+
+YOUR TASK
+For the situation you are given, suggest up to three different plans, best first. If you believe nothing sensible is left to try, stop early and say "person" to hand the order to a human.
+
+
+WHAT THE MODEL ALREADY KNEW
+===========================
+
+Earlier the same evening it had reviewed the plan for this page, and it had suggested this test. That plan told it that "a rule set checks arrival time, cost cap, shop safety stock, number of parcels and card verification", and that "if enough things break, no plan passes". It was not told the cost limit, how many jerseys a shop must keep or how many parcels are allowed. The only number it had was 3 pm, when the card check ends. That is in Part 2.

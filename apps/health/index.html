@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Body map by Bharath V L</title>
+<meta name="description" content="Upload your health reports and see each result on a real 3D human body, with plain meanings and exercises that fit. Nothing leaves your device.">
+<link rel="canonical" href="https://bharathvl.com/apps/health/"><meta name="theme-color" content="#0a525c">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="../icons/health.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/health-192.png">
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="me" href="../../">Bharath V L</a><a class="all" href="../../#apps">All apps</a><h1>Body map</h1><span class="gap"></span><button class="btn line small" id="reports" hidden>Reports</button><button class="btn small" id="install">Install</button></header>
+<main id="main">
+  <section id="list" aria-label="Your results"></section>
+  <section id="scene" aria-label="3D body"><canvas id="body" tabindex="0" aria-label="3D human body. Arrow keys turn it, plus and minus zoom."></canvas><svg id="wires" aria-hidden="true"></svg><div id="pins"></div><p id="name" role="status"></p><p id="load" role="status">Loading the body</p>
+    <div id="tools"><div class="seg" id="views" role="group" aria-label="What to show"></div><div class="row"><button class="btn line small" id="front">Front</button><button class="btn line small" id="back">Back</button><button class="btn line small" id="whole">Whole body</button></div></div></section>
+  <section id="detail" aria-label="Details" aria-live="polite"></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

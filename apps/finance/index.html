@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Finance tracker by Bharath V L</title>
+<meta name="description" content="Drop in your bank statements and see where the money goes: repeat payments, price rises, double charges and how fast your salary disappears. Nothing leaves your device.">
+<link rel="canonical" href="https://bharathvl.com/apps/finance/"><meta name="theme-color" content="#0a525c">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="../icons/finance.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/finance-192.png">
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="me" href="../../">Bharath V L</a><a class="all" href="../../#apps">All apps</a><h1>Finance</h1><span class="gap"></span><button class="btn line small" id="files" hidden>Statements</button><button class="btn small" id="install">Install</button></header>
+<main>
+<section id="start">
+  <div class="lead"><h2>Your statement knows more than your bank app tells you.</h2><p>Drop in a few months of statements. In a few seconds you see what comes round every month, what quietly went up, what was charged twice, and how fast your salary goes.</p>
+    <ul><li>It reads PDF, Excel and CSV statements, including PDFs with a password.</li><li>It checks every row against the bank's own running balance.</li><li>Your files never leave this device. This page is not allowed to send them anywhere.</li></ul></div>
+  <div class="drop" id="drop"><strong>Drop your statements here</strong><p class="note">Several months or accounts at once is best.</p><div class="row" style="justify-content:center"><button class="btn" id="pick">Choose files</button><button class="btn line" id="demo">Try a made-up person</button></div><p id="busy" class="note" role="status"></p></div>
+</section>
+<div id="report" hidden></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

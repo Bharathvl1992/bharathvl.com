@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculator by Bharath V L</title>
+<meta name="description" content="A calculator you write in. Every line stays live, with graphs, units, loans, GST, dates and programmer maths. Installs on Windows and Mac and works offline.">
+<link rel="canonical" href="https://bharathvl.com/apps/calculator/"><meta name="theme-color" content="#0a525c">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="../icons/calculator.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/calculator-192.png">
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="me" href="../../">Bharath V L</a><a class="all" href="../../#apps">All apps</a><h1>Calculator</h1><span class="gap"></span><button class="btn small" id="install">Install</button></header>
+<nav class="tabs modes" id="modes" aria-label="Calculator modes"><button data-tab="sheet">Sheet</button><button data-tab="graph">Graph</button><button data-tab="units">Units</button><button data-tab="money">Money</button><button data-tab="bits">Programmer</button><button data-tab="dates">Dates</button></nav>
+
+<main>
+<section id="sheet" class="sheetgrid">
+  <div class="paper">
+    <div class="tools"><div class="row"><button class="text" id="example">Show an example</button><button class="text" id="clear">Clear the sheet</button><button class="text" id="copyall">Copy with answers</button></div>
+    <div class="row"><span class="seg" role="group" aria-label="Angles"><button id="deg" aria-pressed="true">Degrees</button><button id="rad" aria-pressed="false">Radians</button></span><span class="seg" role="group" aria-label="Number grouping"><button id="lakh" aria-pressed="true">1,00,000</button><button id="mill" aria-pressed="false">100,000</button></span></div></div>
+    <div class="pad"><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Write your sums, one on each line"></textarea><ol id="out" aria-label="Answers"></ol></div>
+    <div class="now"><span id="msg" class="note" role="status"></span><output id="big"></output></div>
+  </div>
+  <div class="keys" id="keys" aria-label="Keypad"></div>
+</section>
+
+<section id="graph" class="graphgrid" hidden>
+  <div class="side"><h2>Draw a function of x</h2><div id="fns"></div><button class="btn line small" id="addfn">Add a function</button><div class="row chips" id="tries"></div><p class="note">Drag to move. Scroll or pinch to zoom. Point at a curve to read it.</p><button class="text" id="home">Back to the centre</button></div>
+  <canvas id="plot" tabindex="0" role="img" aria-label="Graph of your functions"></canvas>
+</section>
+
+<section id="units" class="wide" hidden>
+  <div class="tabs" id="dims" aria-label="What to convert"></div>
+  <div class="conv"><label class="field">From<input id="uv" inputmode="decimal" value="1"><select id="ua"></select></label><button class="btn line" id="uswap" aria-label="Swap the two units">Swap</button><label class="field">To<input id="uw" readonly><select id="ub"></select></label></div>
+  <dl id="uall"></dl>
+</section>
+
+<section id="money" class="wide" hidden>
+  <div class="tabs" id="mt" aria-label="Money tools"><button data-tab="emi">Loan and EMI</button><button data-tab="gst">GST</button><button data-tab="sip">Monthly saving</button><button data-tab="split">Split a bill</button></div>
+  <div id="mbody"></div>
+</section>
+
+<section id="bits" class="wide" hidden>
+  <div class="row"><span class="seg" id="width" role="group" aria-label="Word size"><button data-w="8">8 bit</button><button data-w="16">16 bit</button><button data-w="32" aria-pressed="true">32 bit</button><button data-w="64">64 bit</button></span><span class="seg" role="group" aria-label="Sign"><button id="signed" aria-pressed="true">Signed</button><button id="unsigned" aria-pressed="false">Unsigned</button></span></div>
+  <div class="bases"><label class="field">Decimal<input data-b="10" inputmode="numeric" spellcheck="false"></label><label class="field">Hexadecimal<input data-b="16" spellcheck="false"></label><label class="field">Octal<input data-b="8" spellcheck="false"></label><label class="field">Binary<input data-b="2" spellcheck="false"></label></div>
+  <div id="grid" class="bitgrid" role="group" aria-label="Bits, highest first"></div>
+  <div class="row ops" id="ops"></div>
+</section>
+
+<section id="dates" class="wide" hidden>
+  <div class="datecols"><div><h2>Between two dates</h2><div class="pair"><label class="field">From<input type="date" id="d1"></label><label class="field">To<input type="date" id="d2"></label></div><div id="dgap" class="answer" role="status"></div></div>
+  <div><h2>Count from a date</h2><div class="pair"><label class="field">Start<input type="date" id="d3"></label><label class="field">Add or take away<input id="dn" inputmode="numeric" value="90"></label><label class="field">Of<select id="du"><option value="day">days</option><option value="work">working days</option><option value="week">weeks</option><option value="month">months</option><option value="year">years</option></select></label></div><div id="dsum" class="answer" role="status"></div></div></div>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

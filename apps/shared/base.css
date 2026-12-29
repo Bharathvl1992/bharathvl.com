@@ -1,0 +1,33 @@
+/* Shared by every app: the same type, colours and plywood edge as the island. */
+@font-face { font-family: Commissioner; src: url(../../fonts/commissioner.woff2) format("woff2"); font-weight: 300 800; font-display: swap; unicode-range: U+0-20B8, U+20BA-FFFF; }
+@font-face { font-family: Commissioner; src: url(../../fonts/commissioner-inr.woff2) format("woff2"); font-weight: 300 800; font-display: swap; unicode-range: U+20B9; }
+:root { --sea: #0a525c; --deep: #07313a; --on-sea: #f3fbfa; --soft-sea: #c4e2e1; --paper: #fff; --ink: #0b2a30; --soft: #42626a; --rule: #c9d8d9; --mist: #eef4f4; --gold: #f4b13c; --gold-ink: #2a1a00; --bad: #c43822; --good: #17734a; --link: #075f6b; --pad: clamp(16px, 3vw, 44px); --bar: 56px; accent-color: var(--link); }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--paper); }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 16.5px/1.5 Commissioner, "Segoe UI", system-ui, sans-serif; font-variation-settings: "FLAR" 0; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-variation-settings: "FLAR" 100; text-wrap: balance; line-height: 1.08; letter-spacing: -.014em; } p { text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; } button { cursor: pointer; }
+a { color: var(--link); font-weight: 600; text-underline-offset: .2em; text-decoration-thickness: .06em; }
+img, canvas, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+.bar { position: sticky; top: 0; z-index: 30; height: var(--bar); display: flex; align-items: center; gap: 10px 20px; padding: 0 var(--pad); background: var(--sea); color: var(--on-sea); }
+.bar a { color: inherit; text-decoration: none; white-space: nowrap; } .bar a:hover { text-decoration: underline; }
+.bar .me { font-weight: 700; font-size: 19px; font-variation-settings: "FLAR" 100; } .bar .all { font-weight: 500; color: var(--soft-sea); } .bar h1 { font-size: 19px; font-weight: 700; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bar .gap { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 16px 9px; background: var(--gold); color: var(--gold-ink); font-weight: 650; border: 2px solid var(--gold); border-radius: 4px; text-decoration: none; line-height: 1.2; transition: background-color .15s, border-color .15s; } .btn:hover { background: #ffc65f; border-color: #ffc65f; }
+.btn.line { background: transparent; color: inherit; border-color: currentColor; } .btn.line:hover { background: color-mix(in srgb, currentColor 12%, transparent); } .btn.dark { background: var(--sea); border-color: var(--sea); color: #fff; } .btn.dark:hover { background: #0d6672; } .btn.small { min-height: 34px; padding: 4px 11px 5px; font-size: 15px; } .btn[disabled] { opacity: .5; cursor: default; }
+.text { background: none; border: 0; padding: 4px 0; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: .06em; }
+.field { display: grid; gap: 5px; font-weight: 600; font-size: 15px; } .field input, .field select, .field textarea, .in { font-weight: 400; font-size: 16px; min-height: 42px; padding: 8px 11px; border: 1.5px solid #8fa9ad; border-radius: 4px; background: #fff; color: var(--ink); width: 100%; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; } .tabs button { flex: none; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 12px 8px; font-weight: 600; color: inherit; } .tabs button[aria-selected="true"] { border-color: var(--gold); }
+.seg { display: inline-flex; border: 1.5px solid #8fa9ad; border-radius: 5px; overflow: hidden; } .seg button { border: 0; background: none; padding: 6px 13px 7px; font-weight: 600; font-size: 15px; } .seg button + button { border-left: 1.5px solid #8fa9ad; } .seg [aria-pressed="true"] { background: var(--sea); color: #fff; }
+.drop { display: grid; justify-items: center; align-content: center; gap: 12px; text-align: center; padding: clamp(26px, 5vw, 56px) 20px; border: 2.5px dashed #7fa3a8; border-radius: 10px; background: var(--mist); transition: background-color .15s, border-color .15s; } .drop.over { background: #fff3da; border-color: var(--gold); } .drop strong { font-size: 1.3em; line-height: 1.2; }
+.note { color: var(--soft); font-size: 15px; }
+#toast { position: fixed; z-index: 90; left: 50%; bottom: 26px; translate: -50% 20px; opacity: 0; pointer-events: none; background: var(--ink); color: #fff; padding: 11px 18px 12px; border-radius: 5px; font-weight: 600; max-width: min(92vw, 560px); transition: opacity .2s, translate .2s; } #toast.on { opacity: 1; translate: -50% 0; }
+dialog { border: 0; border-radius: 10px; padding: 26px; max-width: min(94vw, 540px); max-height: 88dvh; overflow: auto; color: var(--ink); box-shadow: 0 30px 80px rgb(0 20 25 / .45); border-top: 9px solid; border-image: repeating-linear-gradient(#d8b27a 0 3px, #8f6238 3px 5px, #a77645 5px 8px, #6d4726 8px 9px) 9; border-image-width: 9px 0 0; } dialog::backdrop { background: rgb(5 32 38 / .6); } dialog h2 { font-size: 25px; margin-bottom: 10px; } dialog ol { list-style: decimal; padding-left: 22px; } dialog li + li { margin-top: 6px; } dialog .row { margin-top: 20px; } .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+@media (max-width: 620px) { .bar { gap: 14px; } .bar .me { display: none; } .bar .all { font-size: 0; } .bar .all::before { content: "‹ Apps"; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media print { .bar, #toast { display: none; } }

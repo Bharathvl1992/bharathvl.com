@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website designer by Bharath V L</title>
+<meta name="description" content="Ten free website templates. Click any word or picture to change it, then download the finished site as one file.">
+<link rel="canonical" href="https://bharathvl.com/apps/designer/"><meta name="theme-color" content="#0a525c">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="../icons/designer.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/designer-192.png">
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="me" href="../../">Bharath V L</a><a class="all" href="../../#apps">All apps</a><h1>Website designer</h1><span class="gap"></span>
+  <div id="acts" hidden><button class="btn line small" id="undo" aria-label="Undo" title="Undo">↶</button><button class="btn line small" id="redo" aria-label="Redo" title="Redo">↷</button><div class="seg" id="size" role="group" aria-label="Screen size"><button data-w="0" aria-pressed="true">Desktop</button><button data-w="820" aria-pressed="false">Tablet</button><button data-w="390" aria-pressed="false">Phone</button></div><button class="btn line small" id="try" aria-pressed="false">Try it</button><button class="btn small" id="get">Download</button></div><button class="btn small" id="install">Install</button></header>
+<main id="shelf"><div class="head"><h2>Pick a site. Click any word to change it.</h2><p>Ten templates, free to use for anything. When you are done you get one file that opens anywhere. No account and no badge at the bottom.</p></div><div id="mine"></div><div id="cards"></div>
+  <section id="ask"><div><h2>Want one made for you?</h2><p>Tell me what the site is for. I will write back with a design idea and a price before anything starts.</p></div><form><label class="field">What is it for?<textarea rows="3" name="for" required placeholder="A clinic with two branches, in Kannada and English"></textarea></label><label class="field">A site you like the look of (optional)<input name="like"></label><label class="field">When do you need it?<input name="when" placeholder="By the end of March"></label><button class="btn">Write the request</button></form></section></main>
+<main id="studio" hidden><aside><div class="tabs" aria-label="Panel"><button data-tab="parts">Sections</button><button data-tab="look">Look</button><button data-tab="info">Details</button></div><div id="panel"></div></aside><section id="stage" aria-label="Your site"><iframe id="page" title="Your site, ready to edit"></iframe><div id="tool" role="toolbar" aria-label="Selected item" hidden></div></section></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

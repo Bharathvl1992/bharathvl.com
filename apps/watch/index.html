@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>24 watch faces for Android by Bharath V L</title>
+<meta name="description" content="Twenty four watch faces to try here and install free on Wear OS watches. On any Android phone they become a live wallpaper, a screensaver and a bedside clock.">
+<link rel="canonical" href="https://bharathvl.com/apps/watch/"><meta name="theme-color" content="#0a525c">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="../icons/watch.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/watch-192.png">
+<link rel="stylesheet" href="../shared/base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar"><a class="me" href="../../">Bharath V L</a><a class="all" href="../../#apps">All apps</a><h1>Watch faces</h1><span class="gap"></span><button class="btn small" id="install">Install</button></header>
+<main>
+<section id="stage" aria-label="The chosen face">
+  <div id="watch"><i class="strap up"></i><i class="strap down"></i><div id="case"><canvas id="big" width="900" height="900" role="img"></canvas></div><button id="crown" role="slider" aria-label="Wind the time" aria-orientation="vertical" aria-valuemin="-720" aria-valuemax="720" aria-valuenow="0" aria-valuetext="Now"></button><p id="wind">Drag the crown to wind the time</p></div>
+  <div id="info">
+    <h2 id="name"></h2><p id="say"></p><p id="eg" class="small">Steps and pulse are examples here. Your watch shows yours.</p>
+    <div id="colours" role="group" aria-label="Colours"></div>
+    <div class="row"><div class="seg" role="group" aria-label="Screen"><button id="awake" aria-pressed="true">Awake</button><button id="dim" aria-pressed="false">Always on</button></div><button class="text" id="now" hidden>Back to now</button></div>
+    <div class="row get"><a class="btn" id="get" download></a><button class="btn line" id="full">Open as a clock</button></div>
+    <p class="small">For Wear OS 4 and newer, such as Galaxy Watch4 and later or Pixel Watch. <a href="#how">How to install it</a></p>
+  </div>
+</section>
+<section id="phone" class="pad"><div><h2>On any Android phone or tablet</h2><p>The Faces app puts 22 of these on your phone as a live wallpaper, a screensaver, or a clock that stays on beside the bed. It asks for no permissions and works on Android 6 and newer.</p><p class="row"><a class="btn dark" href="apk/faces-phone.apk" download>Download the phone app</a><span class="note" id="psize"></span></p></div><div id="phones" aria-hidden="true"><canvas width="360" height="760"></canvas><canvas width="360" height="760"></canvas><canvas width="360" height="760"></canvas></div></section>
+<section class="pad"><h2>All 24</h2><ul id="grid"></ul><p class="note"><a href="apk/all-watch-faces.zip" download>Download all 24 watch files together</a></p></section>
+<section id="how" class="pad"><h2>How to install</h2>
+  <div class="tabs" id="tabs"><button data-tab="p">Android phone</button><button data-tab="w">Wear OS watch</button><button data-tab="o">iPhone or computer</button></div>
+  <div data-pane="p"><ol><li>Download the phone app and open the file.</li><li>Android asks whether your browser may install apps. Allow it once. Your phone may also warn that it does not know this app, because it did not come from the Play Store.</li><li>Open Faces, choose a clock and a colour, then press “Use as live wallpaper” or “Use as screensaver”. To use it as a clock, leave it open. The screen stays on.</li></ol></div>
+  <div data-pane="w"><p>Watches install apps from the Play Store or from a computer, and these are not in the Play Store. The first one takes about ten minutes. After that each face is one line.</p>
+    <ol><li>On the watch, open Settings, then the About page, and tap the build number seven times. On a Galaxy Watch it is under Software information and is called Software version.</li><li>Back in Settings, open Developer options. Turn on ADB debugging and Wireless debugging. Keep the watch and the computer on the same Wi-Fi.</li><li>On the computer, download <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener" target="_blank">Google’s platform tools</a> and unzip them. Put the face you downloaded in the same folder and open a terminal there.</li><li>On the watch, under Wireless debugging, choose Pair new device. It shows an address and a code. Type them in place of these:<pre>adb pair 192.168.1.20:41234 123456</pre></li><li>The main Wireless debugging page shows a second address. Connect to it, then install:<pre>adb connect 192.168.1.20:40001</pre><pre id="cmd"></pre></li><li>Hold a finger on the current watch face, scroll to the end and add the new one. The pencil under it changes the colours. Turn Wireless debugging off when you finish.</li></ol>
+    <p class="note">Garmin, Fitbit, Amazfit and Huawei watches use other systems and cannot run these files.</p></div>
+  <div data-pane="o"><ol><li>Pick a face above and press “Open as a clock”. It fills the screen and keeps it on.</li><li>To keep it like an app, press Install at the top. On an iPhone, use Share, then Add to Home Screen.</li></ol></div>
+</section>
+</main>
+<div id="clock" hidden><canvas></canvas><button class="btn small" id="close">Close</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

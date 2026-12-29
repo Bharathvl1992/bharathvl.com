@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 <link rel="preload" as="image" href="img/still-hero.webp" type="image/webp" media="(min-width: 901px)">
 <link rel="preload" as="image" href="img/still-hero-m.webp" type="image/webp" media="(max-width: 900px)">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-24","mainEntity":{"@type":"Person","name":"Bharath V L","jobTitle":"Lead Consultant","description":"Supply Chain AI Solution Lead. I help enterprise retailers put AI agents to work in their supply chains. I find the right use case, build the workflow and track what changes.","url":"https://bharathvl.com","email":"mailto:Bharathvl92@gmail.com","image":"https://bharathvl.com/img/og.jpg","sameAs":["https://www.linkedin.com/in/bharath-v-l-16683179"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"worksFor":{"@type":"Organization","name":"Manhattan Associates"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Hult International Business School"},{"@type":"CollegeOrUniversity","name":"B.M.S. College of Engineering"}],"award":["Certificate of Appreciation, for teaching supply chain to engineering students, December 2026","Unsung Hero Award: Focus on the Customer, July 2025","Team Award, April 2025 and April 2023","Spirit Award, 2024","Star of the Quarter, July 2023","Above & Beyond, January 2023"],"knowsAbout":["AI agent solutions","enterprise AI adoption","use-case discovery","change management","prompt engineering","Omnichannel order management","Manhattan Active Omni","Adyen","Accertify","CyberSource","Product ownership","workshop facilitation","stakeholder management","Claude","Glean","ChatGPT","SQL","Oracle","Cassandra","Postman","Tableau"]}}</script>
@@ -24,7 +24,7 @@
 
 <header class="top">
   <a class="me" href="#top">Bharath V L</a>
-  <nav aria-label="Sections"><a href="#desk">Try it</a><a href="#results">Results</a><a href="#built">Built</a><a href="#career">Career</a><a href="resume.html">Résumé</a><button type="button" class="link" id="lights" aria-pressed="false">Evening lights</button><a class="write" href="#contact">Write to me</a></nav>
+  <nav aria-label="Sections"><a href="#desk">Try it</a><a href="#results">Results</a><a href="#built">Built</a><a href="#apps">Apps</a><a href="#career">Career</a><a href="resume.html">Résumé</a><button type="button" class="link" id="lights" aria-pressed="false">Evening lights</button><a class="write" href="#contact">Write to me</a></nav>
   <button id="menu" type="button" aria-expanded="false">Menu</button>
 </header>
 <button id="cord" type="button" aria-pressed="false"><span class="vh">Evening lights</span><i aria-hidden="true"></i></button>
@@ -105,6 +105,21 @@
   </div>
 </section></div>
 
+<section class="paper" id="apps" aria-labelledby="h-apps">
+  <div class="wrap">
+    <h2 id="h-apps">Six apps I built and use every day</h2>
+    <p class="intro">Open any of them now. There is no account to make, and the files you open stay on your own device. Each one can be installed and works without the internet.</p>
+    <div class="bench">
+      <article class="app a7"><a class="pic" href="apps/health/" tabindex="-1" aria-hidden="true"><img src="img/apps/health.webp" width="1360" height="797" alt="" loading="lazy"></a><h3><a href="apps/health/">Body map</a></h3><p>Drop in lab reports, scans or photos of them. Each result is drawn on a 3D body where it belongs, with exercises that suit it.</p></article>
+      <article class="app a5"><div class="pic dial"><canvas id="face" width="640" height="640" role="img" aria-label="A live watch face"></canvas><button type="button" id="next-face">Next face</button></div><h3><a href="apps/watch/">Watch faces</a></h3><p>Twenty four faces for Wear OS watches. On an Android phone they become a live wallpaper or a bedside clock.</p></article>
+      <article class="app a5"><div class="pic sum"><label for="sum">Type a sum in plain words</label><input id="sum" type="text" value="18% of 2,400 + 350" autocomplete="off" spellcheck="false" enterkeyhint="done"><output id="sum-out" for="sum">782</output><p id="tries"></p></div><h3><a href="apps/calculator/">Calculator</a></h3><p>For Windows and Mac. It reads units, percentages and dates, draws graphs, and works out loans.</p></article>
+      <article class="app a7"><a class="pic" href="apps/finance/" tabindex="-1" aria-hidden="true"><img class="left" src="img/apps/finance.webp" width="1360" height="838" alt="" loading="lazy"></a><h3><a href="apps/finance/">Finance tracker</a></h3><p>Drop in bank statements. It checks every row against the bank’s balance, then shows where the money goes and what is quietly costing you.</p></article>
+      <article class="app a7"><a class="pic" href="apps/designer/" tabindex="-1" aria-hidden="true"><img class="left" src="img/apps/designer.webp" width="1360" height="777" alt="" loading="lazy"></a><h3><a href="apps/designer/">Website designer</a></h3><p>Ten free templates. Click any word or picture to change it, then download the finished site. If you need something else, ask me for a design and a price.</p></article>
+      <article class="app a5"><a class="pic" href="apps/widgets/" tabindex="-1" aria-hidden="true"><img class="left" src="img/apps/widgets.webp" width="1360" height="756" alt="" loading="lazy"></a><h3><a href="apps/widgets/">Desktop widgets</a></h3><p>Fourteen small tools, from a focus timer to background sound. Any of them can float above your other windows.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="stage stop" data-view="warehouse" id="career" aria-labelledby="h-warehouse">
   <div class="col">
     <h2 class="kicker">Career, newest first</h2>
@@ -170,6 +185,7 @@
 </section>
 </main>
 <script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/apps.js"></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "16c8f1ae300e4543a3717c429df5a711"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

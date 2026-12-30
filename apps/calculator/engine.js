@@ -46,9 +46,12 @@ function lex(s) {
 // What is left after two nearly equal decimals cancel is rounding noise, not an answer.
 const near = (r, a) => r && Math.abs(r) < Math.abs(a) * 4e-16 * 4 ? 0 : r;
 const Q = (v, u = null, pct = false) => ({ v, u, pct });
+/** Does a line carry on from the answer above? "* 5", "+ 18%", "^2" and "in miles" do. "-5" is a negative number, "- 5" takes five away. */
+const carries = (text, T) => { const k = T[0], w = k?.t === "w" ? k.v.toLowerCase() : ""; return ["*", "/", "^", "%", "!", "+"].includes(k?.t) || (k?.t === "-" && /^\s*[-−–]\s/.test(text)) || (w === "mod" && T.length > 1) || (/^(in|to|as)$/.test(w) && T.length === 2 && (T[1].t === "%" || (T[1].t === "w" && Boolean(unit(T[1].v))))); };
 export function evaluate(text, ctx = {}) {
   const c = { deg: true, vars: {}, ans: 0, lines: [], ...ctx }, T = lex(text); let p = 0, target = null;
   if (T[0]?.t === "w" && T[1]?.t === "=") { target = T[0].v; if (Object.hasOwn(F, target) || Object.hasOwn(M, target) || Object.hasOwn(K, target)) throw new Error(`${target} is already taken`); p = 2; }
+  const carried = "above" in c && carries(text, T); if (carried) { if (c.above?.v !== undefined) T.unshift({ t: "q", q: c.above }); else if (c.above || !/^[-+]$/.test(T[0].t)) throw new Error(c.above || "There is no answer above to use"); }
   const peek = () => T[p], is = (t) => T[p]?.t === t, word = (w) => T[p]?.t === "w" && T[p].v.toLowerCase() === w, need = (t) => { if (!is(t)) throw new Error(t === ")" ? "A bracket is still open" : `Expected ${t}`); p++; };
   const same = (a, b) => { if (a.u && b.u) return Q(convert(b.v, b.u, a.u), a.u); return b; };
   const expr = () => { let a = term(); while (is("+") || is("-")) { const o = T[p++].t, b = term(); if (b.pct && !a.pct) a = Q(o === "+" ? a.v * (1 + b.v / 100) : a.v * (1 - b.v / 100), a.u); else { const d = same(a, b); a = Q(near(o === "+" ? a.v + d.v : a.v - d.v, a.v), a.u || b.u, a.pct && b.pct); } } return a; };
@@ -60,6 +63,7 @@ export function evaluate(text, ctx = {}) {
   const atom = () => {
     const k = T[p++]; if (!k) throw new Error("The line is not finished");
     if (k.t === "n") { let v = k.v; const n = peek(); if (n?.t === "w") { const l = n.v.toLowerCase(); if (Object.hasOwn(SCALE, l) && !(l in c.vars)) { p++; v *= SCALE[l]; } const w = peek(); if (w?.t === "w" && !Object.hasOwn(c.vars, w.v)) { const conv = /^(in|to|as)$/i.test(w.v) && T[p + 1]?.t === "w" && !/^(in|to|as)$/i.test(T[p + 1].v) && unit(T[p + 1].v), u = conv ? null : unit(w.v); if (u) { p++; return Q(v, u); } } } return Q(v); }
+    if (k.t === "q") return { ...k.q };
     if (k.t === "(") { const a = expr(); need(")"); return a; }
     if (k.t === "w") {
       const w = k.v, l = w.toLowerCase();
@@ -79,7 +83,7 @@ export function evaluate(text, ctx = {}) {
   if ((word("in") || word("to") || word("as")) && T[p + 1]) { p++; const w = T[p++]; if (w.t === "%") r = Q(r.v * 100, null, true); else { const u = unit(w.v); if (!u) throw new Error(`I do not know the unit "${w.v ?? ""}"`); r = Q(r.u ? convert(r.v, r.u, u) : r.v, u); } }
   if (p < T.length) throw new Error("I could not read the end of that line");
   if (Number.isNaN(r.v)) throw new Error("That has no real answer");
-  return { ...r, target };
+  return { ...r, target, carried };
 }
 export const tidy = (v, n = 13) => Number.isFinite(v) ? Number(v.toPrecision(n)) : v;
 export function format(q, { group = "en-IN", places = null } = {}) {
@@ -89,7 +93,19 @@ export function format(q, { group = "en-IN", places = null } = {}) {
   return s.replace(/^-(0(?:\.0+)?)$/, "$1") + (q.pct ? "%" : q.u ? ` ${({ C: "°C", F: "°F", m2: "m²", m3: "m³", km2: "km²", cm2: "cm²", ft2: "ft²", yd2: "yd²", mi2: "mi²", floz: "fl oz" })[q.u] || q.u}` : "");
 }
 /** Every line of a sheet, top to bottom; later lines can use the names and answers above them. */
-export function sheet(text, opt = {}) { const vars = {}; let ans = Q(0), lines = []; return text.split("\n").map((raw) => { const s = raw.replace(/\s*(?:\/\/|#).*$/, "").trim(); if (!s) { if (!raw.trim()) lines = []; return null; } const label = /^([\p{L}][\p{L}\d ]*):\s*(.+)$/u.exec(s); try { const q = evaluate(label ? label[2] : s, { deg: opt.deg ?? true, vars, ans, lines }); const v = { v: q.v, u: q.u, pct: q.pct }; if (q.target) vars[q.target] = v; ans = v; if (!/^(total|sum|average|avg)$/i.test((label ? label[2] : s).trim())) lines.push(v); return { q: v, target: q.target }; } catch (e) { return { error: e.message }; } }); }
+export function sheet(text, opt = {}) {
+  const vars = {}; let ans = Q(0), lines = [], above = null, last = ""; // last: how the line above counts towards a total
+  return text.split("\n").map((raw) => {
+    const s = raw.replace(/\s*(?:\/\/|#).*$/, "").trim(); if (!s) { if (!raw.trim()) { lines = []; last = ""; } return null; }
+    const label = /^([\p{L}][\p{L}\d ]*):\s*(.+)$/u.exec(s), sum = (label ? label[2] : s).trim();
+    try {
+      const q = evaluate(sum, { deg: opt.deg ?? true, vars, ans, lines, above }), v = { v: q.v, u: q.u, pct: q.pct }; if (q.target) vars[q.target] = v; ans = above = v;
+      // A line that carries on replaces the one it came from, so a total never counts the same money twice.
+      if (/^(total|sum|average|avg)$/i.test(sum)) last = "total"; else { if (q.carried && last === "line") lines.pop(); else if (q.carried && last === "total") lines = []; lines.push(v); last = "line"; }
+      return { q: v, target: q.target };
+    } catch (e) { above = "The line above needs fixing first"; return { error: e.message }; }
+  });
+}
 /** A quick function of x for drawing graphs. */
 export function curve(src, deg = false) { return (x) => { try { const r = evaluate(src.replace(/^\s*y\s*=\s*/, ""), { deg, vars: { x: Q(x) } }); return r.v; } catch (e) { if (/know|read|finished|open|missing|Expected/.test(e.message)) throw e; return NaN; } }; }
 /** Monthly payment and the full schedule for a loan. */
